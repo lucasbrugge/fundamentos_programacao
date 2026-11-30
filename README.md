@@ -11,6 +11,7 @@ Aqui ficam exercícios, exemplos e anotações desenvolvidos ao longo das aulas.
 2. [Programação orientada a objetos](02-programacao-orientada-a-objetos/)
 3. [Estruturas condicionais](03-estruturas-condicionais/)
 4. [Estruturas de repetição](04-estruturas-de-repeticao/)
+5. [Matrizes](05-matrizes/)
 
 ## Organização
 
@@ -40,6 +41,10 @@ Os conteúdos seguem a sequência das aulas. Cada assunto reúne suas listas e e
 └── lista-e4/
     ├── atividade.md
     └── index.ts                         # Etapas da classe InteiroMatematico
+05-matrizes/
+├── lista-f1/                            # Evolui InteiroMatematico
+├── lista-f2/                            # Exercícios independentes
+└── lista-f3/                            # Etapas da classe MatrizAleatoria
 ```
 
 Os arquivos `atividade.md` reúnem as orientações e os enunciados de cada lista.
