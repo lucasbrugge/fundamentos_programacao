@@ -44,7 +44,8 @@ Os conteúdos seguem a sequência das aulas. Cada assunto reúne suas listas e e
 05-matrizes/
 ├── lista-f1/                            # Evolui InteiroMatematico
 ├── lista-f2/                            # Exercícios independentes
-└── lista-f3/                            # Etapas da classe MatrizAleatoria
+├── lista-f3/                            # Etapas da classe MatrizAleatoria
+└── lista-simulado/                      # Revisão e simulado de matrizes
 ```
 
 Os arquivos `atividade.md` reúnem as orientações e os enunciados de cada lista.

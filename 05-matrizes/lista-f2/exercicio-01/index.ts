@@ -1,9 +1,64 @@
-// Lista F2 — Matrizes Unidimensionais (2)
-// Exercício 1
-// Fonte: prog-aula-F2 - Exercícios.pdf
-// Enunciado geral: ../atividade.md
-//// Implemente uma classe que, no construtor, gere uma matriz unidimensional de 15 inteiros aleatórios. Forneça métodos para retornar:
-// (a) Se um número inteiro está presente na matriz;
-// (b) A quantidade de ocorrências de um número inteiro na matriz;
-// (c) A soma dos números inteiros da matriz;
-// (d) Uma listagem (cadeia de caracteres) contendo cada número e se ele é par ou ímpar.
+class MatrizDeInteiros {
+  private readonly TAM: number = 15;
+  private m: number[];
+
+  public constructor() {
+    this.m = [];
+
+    for (let i = 0; i < this.TAM; i++) {
+      this.m[i] = Math.ceil(Math.random() * 5);
+    }
+  }
+
+  public toString(): string {
+    return this.m.toString();
+  }
+
+  public isPresente(n: number): boolean {
+    for (let i = 0; i < this.TAM; i++) {
+      if (this.m[i] === n) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public somarValores(): number {
+    let soma: number = 0;
+    for (let i = 0; i < this.TAM; i++) {
+      soma += this.m[i];
+    }
+
+    return soma;
+  }
+
+  public contarOcorrencias(n: number): number {
+    let contador: number = 0;
+    for (let i = 0; i < this.TAM; i++) {
+      if (this.m[i] === n) contador++;
+    }
+    return contador;
+  }
+
+  public listarParidade(): string {
+    let paridade: string = "";
+
+    for (let i = 0; i < this.TAM; i++) {
+      if (this.m[i] % 2 === 0) {
+        paridade += `${this.m[i]} é par\n`;
+      } else {
+        paridade += `${this.m[i]} é ímpar\n`;
+      }
+    }
+
+    return paridade;
+  }
+}
+
+let matriz = new MatrizDeInteiros();
+
+console.log(matriz.toString());
+console.log(matriz.isPresente(2));
+console.log(matriz.somarValores());
+console.log(matriz.contarOcorrencias(2));
+console.log(matriz.listarParidade());

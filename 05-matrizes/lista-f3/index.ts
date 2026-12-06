@@ -1,63 +1,33 @@
-// Lista F3 — Matrizes Bidimensionais
-// PDF original: prog-aula-F3 - Exercícios.pdf
-// Implementação progressiva da mesma classe.
-//
-// Exercício 1
-//
-// Defina a classe `MatrizAleatoria`. Seus objetos possuem como atributo principal uma matriz inteira com l linhas e c colunas, sendo l e c fornecidos ao construtor.
-//
-// Exercício 2
-//
-// Inicialize a matriz no construtor com inteiros aleatórios entre 0 e 99. Os parâmetros e os retornos dos métodos seguintes devem ser inferidos.
-//
-// Exercício 3 — toString()
-//
-// Retorne uma cadeia de caracteres que represente a matriz. Pesquise e entenda como funciona o método `toString()` em linguagens orientadas a objetos.
-//
-// Exercício 4 — somaLinhaColuna()
-//
-// Altere a matriz para que cada elemento seja obtido por meio da soma da sua respectiva linha com a coluna.
-//
-// Exercício 5 — multiplicaPor(n)
-//
-// Multiplique a própria matriz por um inteiro n, fornecido como parâmetro.
-//
-// Exercício 6 — somaCom(N)
-//
-// Retorne o resultado de M + N, sendo N fornecida como parâmetro. O retorno deve ser `number[][]`.
-//
-// Exercício 7 — binaria()
-//
-// Retorne uma matriz binária da mesma ordem: zero nas posições em que a matriz original tinha elementos pares e um onde tinha elementos ímpares. O retorno deve ser `number[][]`.
-//
-// Exercício 8 — diagonalPrincipal()
-//
-// Retorne os elementos da diagonal principal. Evite passos desnecessários. O retorno deve ser `number[]`.
-//
-// Exercício 9 — diagonalSecundaria()
-//
-// Retorne os elementos da diagonal secundária.
-//
-// Exercício 10 — trianguloSuperiorPrincipal()
-//
-// Retorne uma cadeia de caracteres formatada com os elementos acima da diagonal principal.
-//
-// Exercício 11 — trianguloInferiorPrincipal()
-//
-// Retorne uma cadeia de caracteres formatada com os elementos abaixo da diagonal principal.
-//
-// Exercício 12 — trianguloSuperiorSecundaria()
-//
-// Retorne uma cadeia de caracteres formatada com os elementos acima da diagonal secundária.
-//
-// Exercício 13 — trianguloInferiorSecundaria()
-//
-// Retorne uma cadeia de caracteres formatada com os elementos abaixo da diagonal secundária.
-//
-// Exercício 14 — transposta()
-//
-// Retorne a matriz transposta (Mᵀ). O retorno deve ser `number[][]`.
-//
-// Exercício 15 — multiplicaPor(N)
-//
-// Retorne o resultado da operação M × N, sendo N fornecida como parâmetro. Avalie a possibilidade de outro método homônimo na mesma classe e proponha tratamento para casos em que a multiplicação não seja possível. O retorno deve ser `number[][]`.
+class MatrizAleatoria {
+  private readonly L: number;
+  private readonly C: number;
+  private m: number[][] = [];
+
+  public constructor(l: number, c: number) {
+    this.L = l;
+    this.C = c;
+
+    for (let i = 0; i < this.L; i++) {
+      this.m[i] = [];
+      for (let j = 0; j < this.C; j++)
+        this.m[i][j] = Math.ceil(Math.random() * 100);
+    }
+  }
+
+  public toString(): string {
+    let aux: string = "";
+
+    for (let i = 0; i < this.L; i++) {
+      for (let j = 0; j < this.C; j++) {
+        aux += `${this.m[i][j]}\t`;
+      }
+      aux += `\n`;
+    }
+
+    return aux;
+  }
+}
+
+let matriz = new MatrizAleatoria(5, 5);
+
+console.log(matriz.toString());
